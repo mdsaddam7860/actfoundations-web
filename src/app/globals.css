@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-sand font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display text-ink-2 tracking-tight; }
+  :focus-visible { outline: 2px solid #15803D; outline-offset: 3px; border-radius: 4px; }
+  .num, .price { font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-11 items-center justify-center rounded-full px-6 text-[15px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-forest text-sand hover:bg-forest-700; }
+  .btn-donate { @apply btn bg-terracotta text-white hover:bg-terracotta-dark; }
+  .btn-quiet { @apply btn border border-forest/30 text-forest hover:bg-sand-2; }
+  .field { @apply w-full rounded-xl border border-forest/20 bg-white px-4 py-3 text-[15px] text-ink placeholder:text-slate-warm/60 focus:border-forest-700; }
+  .field[aria-invalid='true'] { @apply border-red-700; }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink-2; }
+  .hint { @apply mt-1.5 text-sm text-slate-warm; }
+  .err { @apply mt-1.5 text-sm font-medium text-red-800; }
+  .card { @apply rounded-2xl border border-line bg-white; }
+  /* Arch mask: a half-round top. Needs a taller-than-wide box. */
+  .arch { border-radius: 9999px 9999px 0.75rem 0.75rem; }
+  .oval { border-radius: 50%; }
+}
